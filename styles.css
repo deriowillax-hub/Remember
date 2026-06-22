@@ -1,0 +1,122 @@
+/* ============================================================================
+   REMEMBER — Global styles
+   ============================================================================ */
+
+body {
+  background-color: #0e1322;
+  color: #dee1f7;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: max(884px, 100dvh);
+  overscroll-behavior-y: contain;
+}
+
+.hide-scrollbar::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar, .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #43474a; border-radius: 9999px; }
+
+/* Floating label inputs (Add Lead form) */
+.floating-input {
+  background-color: #1a1f2f;
+  border: none;
+  border-bottom: 2px solid #43474a;
+  border-radius: 0.5rem;
+  transition: border-color 0.2s ease;
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+.floating-input:focus {
+  outline: none;
+  border-bottom-color: #ffffff;
+}
+.floating-label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c3c7c9;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+  top: 0.5rem;
+  font-size: 0.75rem;
+  transform: translateY(0);
+  color: #ffffff;
+}
+textarea.floating-input ~ .floating-label {
+  top: 1rem;
+  transform: none;
+}
+textarea.floating-input:focus ~ .floating-label,
+textarea.floating-input:not(:placeholder-shown) ~ .floating-label {
+  top: -0.5rem;
+  font-size: 0.7rem;
+}
+
+/* Temperature radio segmented control */
+.temp-radio:checked + label { border-color: currentColor; background-color: rgba(255,255,255,0.08); }
+.temp-radio[value="hot"]:checked + label { color: #ffffff; border-color: #ffffff; }
+.temp-radio[value="warm"]:checked + label { color: #bfc6dc; border-color: #bfc6dc; }
+.temp-radio[value="cold"]:checked + label { color: #c3c7c9; border-color: #c3c7c9; }
+
+/* Speed dial */
+.speed-dial-item {
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+.speed-dial-open .speed-dial-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.speed-dial-open .speed-dial-item:nth-child(1) { transition-delay: 0.1s; }
+.speed-dial-open .speed-dial-item:nth-child(2) { transition-delay: 0.05s; }
+.speed-dial-open .speed-dial-item:nth-child(3) { transition-delay: 0s; }
+.fab-icon { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+/* Bottom sheet animations */
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes slideDown { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+.animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.2s ease forwards; }
+.sheet-panel.slide-down { animation: slideDown 0.2s ease forwards; }
+
+/* Toasts */
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-4px); } }
+.animate-toast-in { animation: toastIn 0.2s ease forwards; }
+.animate-toast-out { animation: toastOut 0.2s ease forwards; }
+
+#toast-root {
+  position: fixed;
+  top: env(safe-area-inset-top, 16px);
+  left: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+select.floating-select, select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c3c7c9'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 18px;
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
